@@ -1,0 +1,27 @@
+name: Kavach AI Security Gate
+
+on:
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  kavach-audit:
+    name: Local AST Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Kavach AI Security Gate
+        uses: rajrajak99/kavach-ai@main
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          fail-on: 'CRITICAL'
+          heal: 'false'
